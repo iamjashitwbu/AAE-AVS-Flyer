@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archananant Enterprises – A4 Print Flyer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy: #0A2342;
+            --teal: #1A7A6E;
+            --teal-light: #E8F4F2;
+            --off-white: #F4F6F8;
+            --white: #FFFFFF;
+            --text: #1C1C1E;
+            --text-muted: #6B7280;
+        }
+
+        body {
+            background: #888;
+            font-family: 'Barlow', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            background: var(--off-white);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        @media print {
+            body { padding: 0; background: none; }
+            .page { box-shadow: none; width: 210mm; height: 297mm; }
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: var(--navy);
+            padding: 18px 28px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-box {
+            width: 90px;
+            height: 72px;
+            border: 2px dashed rgba(255,255,255,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 4px;
+        }
+
+        .logo-box span {
+            color: rgba(255,255,255,0.4);
+            font-size: 8px;
+            text-align: center;
+            line-height: 1.4;
+            font-family: 'Barlow', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .header-divider {
+            width: 2px;
+            height: 64px;
+            background: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .header-text {
+            flex: 1;
+        }
+
+        .header-text h1 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 0.04em;
+            line-height: 1.05;
+            text-transform: uppercase;
+        }
+
+        .header-divider-line {
+            height: 1.5px;
+            background: linear-gradient(to right, var(--teal), transparent);
+            margin: 6px 0;
+            width: 85%;
+        }
+
+        .header-tagline {
+            color: rgba(255,255,255,0.7);
+            font-size: 10px;
+            font-style: italic;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            height: 185px;
+            position: relative;
+        }
+
+        .hero-left {
+            background: var(--teal);
+            padding: 22px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-left h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--white);
+            text-transform: uppercase;
+            line-height: 1.0;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-left h2 span {
+            color: var(--white);
+        }
+
+        .ecg-line {
+            margin: 10px 0 8px 0;
+            width: 85%;
+        }
+
+        .hero-left p {
+            color: rgba(255,255,255,0.85);
+            font-size: 11px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+            background-color: #1A7A6E;
+        }
+
+        .hero-right::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, #1A7A6E 0%, rgba(26,122,110,0.7) 20%, rgba(26,122,110,0.1) 60%, transparent 85%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center right;
+            display: block;
+        }
+
+        /* ── BODY ── */
+        .body {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 0;
+            flex: 1;
+            background: var(--off-white);
+            padding-top: 20px;
+        }
+
+        .col-left {
+            padding: 20px 18px 16px 28px;
+            border-right: 1px solid #DDE3E9;
+            margin-top: 8px;
+        }
+
+        .col-right {
+            padding: 20px 28px 16px 18px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .section-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--teal);
+        }
+
+        .section-title {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .section-underline {
+            height: 2px;
+            background: var(--teal);
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        /* Products */
+        .product-list {
+            list-style: none;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 5px 0;
+            border-bottom: 1px solid #E5EAF0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .bullet {
+            width: 7px;
+            height: 7px;
+            background: var(--teal);
+            border-radius: 50%;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .peace-block {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-left: 3px solid var(--teal);
+            background: var(--teal-light);
+        }
+
+        .peace-block svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--teal);
+            flex-shrink: 0;
+        }
+
+        .peace-text strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--navy);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .peace-text span {
+            font-size: 10.5px;
+            color: var(--teal);
+            font-weight: 700;
+        }
+
+        /* ── CONTACT ── */
+        .contact {
+            background: var(--navy);
+            padding: 16px 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            border-top: 3px solid var(--teal);
+        }
+
+        .contact-col {
+            padding: 0 16px;
+            border-right: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .contact-col:first-child {
+            padding-left: 0;
+        }
+
+        .contact-col:last-child {
+            border-right: none;
+        }
+
+        .contact-label {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--teal);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            margin-bottom: 5px;
+        }
+
+        .contact-row svg {
+            width: 13px;
+            height: 13px;
+            fill: var(--teal);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .contact-row span {
+            font-size: 10px;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.4;
+        }
+
+        .proprietor-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--white);
+            margin-top: 8px;
+            font-family: 'Barlow Condensed', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .proprietor-title {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--teal);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .contact-icon-wrap {
+            width: 36px;
+            height: 36px;
+            background: var(--teal);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .contact-icon-wrap svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--white);
+        }
+
+        /* ── BADGE STRIP ── */
+        .badges {
+            background: #0D2D50;
+            padding: 10px 28px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 2px solid rgba(26,122,110,0.4);
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .badge svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--teal);
+        }
+
+        .badge span {
+            font-size: 9px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.85);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .badge-sep {
+            width: 1px;
+            height: 20px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            background: var(--teal);
+            padding: 7px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer span {
+            font-size: 8px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.9);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo-box">
+            <span>COMPANY<br>LOGO<br>PLACEHOLDER</span>
+        </div>
+        <div class="header-divider"></div>
+        <div class="header-text">
+            <h1>Archananant Enterprises<br>AVS Incorporated</h1>
+            <div class="header-divider-line"></div>
+            <p class="header-tagline">Equipping Healthcare with a trusted Armamentarium</p>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-left">
+            <h2>Complete<br>Hospital Setup<br><span>Solutions</span></h2>
+            <!-- ECG line SVG -->
+            <svg class="ecg-line" viewBox="0 0 200 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polyline points="0,10 30,10 40,10 50,2 55,18 60,2 65,10 80,10 90,10 100,10 110,10 120,4 125,16 130,4 135,10 160,10 200,10"
+                    stroke="rgba(255,255,255,0.6)" stroke-width="1.5" fill="none"/>
+            </svg>
+            <p>End-to-End Solutions for Modern<br>Healthcare Infrastructure</p>
+        </div>
+        <div class="hero-right">
+            <img src="C-arm.png" alt="C-Arm imaging system">
+        </div>
+    </section>
+
+    <!-- BODY -->
+    <main class="body">
+        <!-- LEFT: Products -->
+        <div class="col-left">
+            <div class="section-header">
+                <div class="section-icon">
+                    <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zm-9 7H7v-2h4v2zm6 0h-4v-2h4v2z"/></svg>
+                </div>
+                <span class="section-title">Products &amp; Services</span>
+            </div>
+            <div class="section-underline"></div>
+            <ul class="product-list">
+                <li class="product-item"><span class="bullet"></span>Radiology Equipment — X-Ray &amp; Digital Radiography</li>
+                <li class="product-item"><span class="bullet"></span>Surgical Equipment — C-Arm (IITV / FPD)</li>
+                <li class="product-item"><span class="bullet"></span>Critical Care &amp; Operating Room Equipment</li>
+                <li class="product-item"><span class="bullet"></span>Mobile Healthcare — ALS &amp; BLS Ambulances</li>
+                <li class="product-item"><span class="bullet"></span>Electronic Nurse Call &amp; OPD Patient Call Systems</li>
+                <li class="product-item"><span class="bullet"></span>Bed Head Panels &amp; OT Pendants</li>
+                <li class="product-item"><span class="bullet"></span>Operation Theater Equipment</li>
+                <li class="product-item"><span class="bullet"></span>Surgery, Urology &amp; Gynecology Equipment</li>
+                <li class="product-item"><span class="bullet"></span>Skin Dermatology Equipment</li>
+                <li class="product-item"><span class="bullet"></span>Orthopedic &amp; Physiotherapy Equipment</li>
+                <li class="product-item"><span class="bullet"></span>Neonatal &amp; Pediatric Equipment</li>
+                <li class="product-item"><span class="bullet"></span>LED OT Lights &amp; OT Tables</li>
+                <li class="product-item"><span class="bullet"></span>Hospital Furniture</li>
+            </ul>
+            <div class="peace-block">
+                <svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+                <div class="peace-text">
+                    <strong>One Partner. Complete Peace of Mind.</strong>
+                    <span>Quality | Reliability | Commitment</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-right">
+        </div>
+    </main>
+
+    <!-- CONTACT -->
+    <section class="contact">
+        <div class="contact-col">
+            <div class="contact-icon-wrap">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <p class="contact-label">Contact Us</p>
+            <div class="contact-row">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span>+91 93003 32533</span>
+            </div>
+            <div class="contact-row">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span>+91 94250 65620</span>
+            </div>
+            <div class="contact-row">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>archananantenterprises@gmail.com</span>
+            </div>
+            <div class="contact-row">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <span>avsincin@yahoo.com</span>
+            </div>
+        </div>
+
+        <div class="contact-col">
+            <div class="contact-icon-wrap">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <p class="contact-label">Address</p>
+            <div class="contact-row">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span>Shop No. 9, Shopping Complex,<br>Lokmanya Nagar, Nr. Gate No. 1,<br>Indore – 452009, MP India</span>
+            </div>
+        </div>
+
+        <div class="contact-col">
+            <p class="proprietor-name">Aniket Kale</p>
+            <p class="proprietor-title">Proprietor</p>
+            <div style="margin-top:10px;">
+                <p style="font-size:9px;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px;">Authorised Distributor</p>
+                <p style="font-size:9px;color:rgba(255,255,255,0.6);line-height:1.5;">Archananant Enterprises<br>&amp; AVS Incorporated</p>
+                <p style="font-size:9px;color:rgba(255,255,255,0.4);margin-top:6px;">Indore, Madhya Pradesh</p>
+                <p style="font-size:9px;color:rgba(255,255,255,0.4);">Serving Central India</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BADGE STRIP -->
+    <div class="badges">
+        <div class="badge">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z"/></svg>
+            <span>Quality Assured</span>
+        </div>
+        <div class="badge-sep"></div>
+        <div class="badge">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            <span>Expert Team</span>
+        </div>
+        <div class="badge-sep"></div>
+        <div class="badge">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+            <span>End-to-End Solutions</span>
+        </div>
+        <div class="badge-sep"></div>
+        <div class="badge">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>Committed to Care</span>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span>Serving healthcare institutions across Madhya Pradesh &amp; Central India</span>
+        <span>Archananant Enterprises &amp; AVS Incorporated</span>
+    </footer>
+
+</div>
+</body>
+</html>
